@@ -492,6 +492,13 @@
             align-items: flex-start;
         }
 
+        .sponsor-badge-link {
+            display: block;
+            width: fit-content;
+            max-width: 100%;
+            line-height: 0;
+        }
+
         .sponsor-badge {
             display: block;
             width: 280px;
@@ -757,7 +764,9 @@
                     </div>
                     <div class="sponsor-group">
                         <h2 class="mono-label">Individual sponsors</h2>
-                        <img class="sponsor-badge" src="https://sponsor.pics/codingjoe/foss-fridays" alt="GitHub sponsors of FOSS Fridays" width="280" height="76" loading="lazy" decoding="async">
+                        <a class="sponsor-badge-link" href="https://github.com/sponsors/codingjoe">
+                            <img class="sponsor-badge" src="https://sponsor.pics/codingjoe/foss-fridays" alt="GitHub sponsors of FOSS Fridays" width="280" height="76" loading="lazy" decoding="async">
+                        </a>
                     </div>
                 </div>
             </div>
