@@ -9,14 +9,5 @@ trim_trailing_whitespace = true
 insert_final_newline = true
 charset = utf-8
 end_of_line = lf
-max_line_length = 88
-spelling_language = en-US
-
-[*.py]
-indent_size = 4
-
-[*.{html,htm,svg,xml,md}]
 max_line_length = 120
-
-[{Container,Docker}file]
-indent_size = 4
+spelling_language = en-US

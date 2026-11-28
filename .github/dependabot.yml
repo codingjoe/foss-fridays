@@ -4,13 +4,4 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: daily
-  - package-ecosystem: docker
-    directories:
-      - "/"
-    schedule:
-      interval: daily
-  - package-ecosystem: pip
-    directory: "/"
-    schedule:
       interval: weekly
