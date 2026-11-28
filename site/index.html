@@ -482,11 +482,18 @@
             color: var(--muted);
         }
 
-        .sponsor-strip {
+        .sponsor-groups {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(2rem, 5vw, 4rem);
+            align-items: start;
+        }
+
+        .sponsor-group {
             display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem 2rem;
-            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
         }
 
         .sponsor-badge {
@@ -633,7 +640,8 @@
                 margin-top: 0;
             }
 
-            .about-grid {
+            .about-grid,
+            .sponsor-groups {
                 grid-template-columns: 1fr;
             }
         }
@@ -736,23 +744,29 @@
         <section class="section section-sponsor" id="sponsor">
             <div class="container">
                 <h2 class="mono-label">Sponsored by</h2>
-                <div class="sponsor-strip">
-                    <a class="relay-wordmark" href="https://relays.to" aria-label="relay, opens relays.to">
-                        <span class="relay-mark" aria-hidden="true">
-                            <svg viewBox="0 0 64 64" role="presentation" focusable="false">
-                                <defs>
-                                    <linearGradient id="relay-gradient" x1="0" x2="1" y1="0" y2="1">
-                                        <stop offset="0" stop-color="#6200d1"></stop>
-                                        <stop offset="1" stop-color="#14b8a6"></stop>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="64" height="64" fill="url(#relay-gradient)"></rect>
-                                <path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" d="M32 14a18 18 0 0 1 16 26m0 0-8-6m-8 16a18 18 0 0 1-16-26m0 0 8 6"></path>
-                            </svg>
-                        </span>
-                        <span>relay</span>
-                    </a>
-                    <img class="sponsor-badge" src="https://sponsor.pics/codingjoe/foss-fridays" alt="GitHub sponsors of FOSS Fridays" width="280" height="76" loading="lazy" decoding="async">
+                <div class="sponsor-groups">
+                    <div class="sponsor-group">
+                        <p class="mono-label">Corporate sponsor</p>
+                        <a class="relay-wordmark" href="https://relays.to" aria-label="relay, opens relays.to">
+                            <span class="relay-mark" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" role="presentation" focusable="false">
+                                    <defs>
+                                        <linearGradient id="relay-gradient" x1="0" x2="1" y1="0" y2="1">
+                                            <stop offset="0" stop-color="#6200d1"></stop>
+                                            <stop offset="1" stop-color="#14b8a6"></stop>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="64" height="64" fill="url(#relay-gradient)"></rect>
+                                    <path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" d="M32 14a18 18 0 0 1 16 26m0 0-8-6m-8 16a18 18 0 0 1-16-26m0 0 8 6"></path>
+                                </svg>
+                            </span>
+                            <span>relay</span>
+                        </a>
+                    </div>
+                    <div class="sponsor-group">
+                        <p class="mono-label">Individual sponsors</p>
+                        <img class="sponsor-badge" src="https://sponsor.pics/codingjoe/foss-fridays" alt="GitHub sponsors of FOSS Fridays" width="280" height="76" loading="lazy" decoding="async">
+                    </div>
                 </div>
             </div>
         </section>
