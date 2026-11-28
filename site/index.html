@@ -473,27 +473,22 @@
             line-height: 1.6;
         }
 
-        .section-sponsor {
-            padding-block: clamp(1.5rem, 4vw, 3rem);
+        .section-sponsor h2 {
+            margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
         }
 
         .sponsor-strip {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem 1rem;
+            gap: 1.5rem 2rem;
             align-items: center;
-            justify-content: center;
         }
 
-        .sponsor-heading {
-            margin: 0;
-            color: var(--accent-bright);
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            line-height: 1.2;
-            text-transform: uppercase;
+        .sponsor-badge {
+            display: block;
+            width: 280px;
+            max-width: 100%;
+            height: auto;
         }
 
         .relay-wordmark {
@@ -734,8 +729,8 @@
 
         <section class="section section-sponsor" id="sponsor">
             <div class="container">
+                <h2>Sponsored by</h2>
                 <div class="sponsor-strip">
-                    <h2 class="sponsor-heading">Sponsored by</h2>
                     <a class="relay-wordmark" href="https://relays.to" aria-label="relay, opens relays.to">
                         <span class="relay-mark" aria-hidden="true">
                             <svg viewBox="0 0 64 64" role="presentation" focusable="false">
@@ -751,6 +746,7 @@
                         </span>
                         <span>relay</span>
                     </a>
+                    <img class="sponsor-badge" src="https://sponsor.pics/codingjoe/foss-fridays" alt="GitHub sponsors of FOSS Fridays" width="280" height="76" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
