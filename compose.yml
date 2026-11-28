@@ -1,0 +1,12 @@
+include:
+  - path:
+      - compose.production.yml
+      - oci://ghcr.io/codingjoe/the-box:main
+services:
+  web:
+    pull_policy: build
+    build:
+      target: development
+    command: ["-m", "manage", "runserver", "0.0.0.0:${PORT:-8000}"]
+    volumes:
+      - .:/app:cached
