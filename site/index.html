@@ -114,45 +114,6 @@
             margin-inline: auto;
         }
 
-        .site-header {
-            border-bottom: 1px solid var(--line-soft);
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            padding-block: 1.25rem;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            color: var(--text);
-            font-family: var(--font-display);
-            font-size: 1.05rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            text-decoration: none;
-        }
-
-        .brand:hover {
-            color: var(--text);
-        }
-
-        .brand-mark {
-            display: grid;
-            width: 2rem;
-            height: 2rem;
-            place-items: center;
-            border-radius: 9px;
-            background: var(--accent);
-            color: var(--accent-ink);
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
-
         .hero {
             padding-block: clamp(4rem, 10vw, 8rem) clamp(3.5rem, 8vw, 6rem);
         }
@@ -738,15 +699,6 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" href="./" aria-label="FOSS Fridays home">
-                <span class="brand-mark" aria-hidden="true">F</span>
-                <span>FOSS Fridays</span>
-            </a>
-        </div>
-    </header>
 
     <main id="main">
         <section class="hero">
