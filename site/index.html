@@ -282,6 +282,7 @@
             font-size: 0.72rem;
             font-weight: 500;
             letter-spacing: 0.08em;
+            line-height: 1.65;
             text-transform: uppercase;
         }
 
@@ -477,6 +478,10 @@
             margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
         }
 
+        .section-sponsor .mono-label {
+            color: var(--muted);
+        }
+
         .sponsor-strip {
             display: flex;
             flex-wrap: wrap;
@@ -494,12 +499,13 @@
         .relay-wordmark {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: clamp(0.6rem, 1.2vw, 1rem);
             color: var(--text);
             font-family: var(--font-mono);
-            font-size: 1.4rem;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 500;
-            letter-spacing: -0.04em;
+            letter-spacing: -0.05em;
+            line-height: 1;
             text-decoration: none;
         }
 
@@ -509,10 +515,10 @@
 
         .relay-mark {
             display: block;
-            width: 1.75rem;
-            height: 1.75rem;
+            width: clamp(2.5rem, 6vw, 4.5rem);
+            height: clamp(2.5rem, 6vw, 4.5rem);
             overflow: hidden;
-            border-radius: 8px;
+            border-radius: clamp(8px, 1.2vw, 16px);
             box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
         }
 
@@ -729,7 +735,7 @@
 
         <section class="section section-sponsor" id="sponsor">
             <div class="container">
-                <h2>Sponsored by</h2>
+                <h2 class="mono-label">Sponsored by</h2>
                 <div class="sponsor-strip">
                     <a class="relay-wordmark" href="https://relays.to" aria-label="relay, opens relays.to">
                         <span class="relay-mark" aria-hidden="true">
