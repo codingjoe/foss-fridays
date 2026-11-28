@@ -277,7 +277,6 @@
         .schedule-card {
             position: relative;
             overflow: hidden;
-            padding: clamp(1.5rem, 3vw, 2.2rem);
             border: 1px solid var(--line);
             border-radius: var(--radius);
             background: linear-gradient(160deg, rgba(68, 183, 139, 0.13), rgba(255, 255, 255, 0.03) 52%, rgba(255, 255, 255, 0.015));
@@ -287,6 +286,7 @@
         .schedule-card::before {
             content: "";
             position: absolute;
+            z-index: 0;
             top: -8rem;
             right: -6rem;
             width: 15rem;
@@ -295,6 +295,23 @@
             background: rgba(68, 183, 139, 0.16);
             filter: blur(40px);
             pointer-events: none;
+        }
+
+        .schedule-banner {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2.5 / 1;
+            object-fit: cover;
+            border-bottom: 1px solid var(--line-soft);
+        }
+
+        .schedule-body {
+            position: relative;
+            z-index: 1;
+            padding: clamp(1.5rem, 3vw, 2.2rem);
         }
 
         .mono-label {
@@ -755,17 +772,20 @@
                 </div>
 
                 <aside class="schedule-card" aria-label="Stream schedule">
-                    <div class="schedule-top">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <p class="mono-label">Weekly stream</p>
+                    <img class="schedule-banner" src="./foss-fridays-banner.jpg" alt="FOSS Fridays banner with codingjoe and Murmel the pug" width="1000" height="400" decoding="async">
+                    <div class="schedule-body">
+                        <div class="schedule-top">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <p class="mono-label">Weekly stream</p>
+                        </div>
+                        <p class="schedule-day">Friday</p>
+                        <p class="schedule-time">14:30&#8211;16:00</p>
+                        <p class="schedule-zone">Europe/Berlin</p>
+                        <div class="schedule-rule" aria-hidden="true"></div>
+                        <p class="schedule-note">
+                            Post your PR link in the Discord event chat before we start, then join us live.
+                        </p>
                     </div>
-                    <p class="schedule-day">Friday</p>
-                    <p class="schedule-time">14:30&#8211;16:00</p>
-                    <p class="schedule-zone">Europe/Berlin</p>
-                    <div class="schedule-rule" aria-hidden="true"></div>
-                    <p class="schedule-note">
-                        Post your PR link in the Discord event chat before we start, then join us live.
-                    </p>
                 </aside>
             </div>
         </section>

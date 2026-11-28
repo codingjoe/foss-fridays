@@ -21,6 +21,7 @@ Open <http://localhost:8000>.
 
 All copy, styles, and links live in `site/index.html`.
 The portrait is `site/johannes-maron.jpg`.
+The event card banner is `site/foss-fridays-banner.jpg`.
 
 ## Deployment
 
