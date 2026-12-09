@@ -24,6 +24,8 @@ The footer loads the Django Webring banner from `https://djangowebring.com/stati
 The portrait is `site/johannes-maron.jpg`.
 The event card banner is `site/foss-fridays-banner.jpg`.
 The 1200x630 social sharing card is `site/foss-fridays-og.jpg`.
+The review counter in the hero refreshes from the public GitHub Search API. No token is needed.
+The hero badge switches to "On air now" on Fridays from 14:30 to 16:00 Europe/Berlin.
 
 ## Deployment
 

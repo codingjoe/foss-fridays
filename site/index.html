@@ -23,7 +23,7 @@
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNzE0MGYiLz48cGF0aCBkPSJNMjAgMTVoMjd2OUgzMHY5aDE0djlIMzB2MTNIMjB6IiBmaWxsPSIjNDRiNzhiIi8+PC9zdmc+">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #07140f;
@@ -34,6 +34,7 @@
             --accent: #44b78b;
             --accent-bright: #6fe0b3;
             --accent-ink: #04130d;
+            --on-air: #b91c1c;
             --line: rgba(68, 183, 139, 0.22);
             --line-soft: rgba(255, 255, 255, 0.09);
             --radius: 22px;
@@ -147,6 +148,30 @@
             font-size: 0.74rem;
             letter-spacing: 0.02em;
             text-transform: uppercase;
+            transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+        }
+
+        .eyebrow.is-live {
+            border-color: var(--on-air);
+            background: var(--on-air);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .eyebrow.is-live .status-dot {
+            background: var(--text);
+            animation: live-pulse 1.8s ease-out infinite;
+        }
+
+        @keyframes live-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(241, 247, 243, 0.5);
+            }
+
+            70%,
+            100% {
+                box-shadow: 0 0 0 7px rgba(241, 247, 243, 0);
+            }
         }
 
         .status-dot {
@@ -241,6 +266,26 @@
             margin: 1rem 0 0;
             color: var(--muted);
             font-size: 0.9rem;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.65rem;
+            align-items: baseline;
+            margin: 0 0 2rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .hero-stat strong {
+            color: var(--accent-bright);
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-variant-numeric: tabular-nums;
+            font-weight: 750;
+            letter-spacing: -0.035em;
+            line-height: 1;
         }
 
         .schedule-card {
@@ -725,6 +770,10 @@
             .footer-pug:hover .eye-blink {
                 animation: none;
             }
+
+            .eyebrow.is-live .status-dot {
+                animation: none;
+            }
         }
     </style>
 </head>
@@ -735,14 +784,19 @@
         <section class="hero">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="eyebrow">
+                    <p class="eyebrow" id="show-status">
                         <span class="status-dot" aria-hidden="true"></span>
-                        Live on the Django Discord
+                        <span id="show-status-text">Live on the Django Discord</span>
                     </p>
                     <h1>FOSS <span class="sticker">Fridays</span></h1>
                     <p class="lede">
                         A weekly live code review show for open source. Bring a pull request from any project.
                         We will read it together, talk it through, and help you ship it.
+                    </p>
+                    <!-- Static count is a fallback until the GitHub API responds. -->
+                    <p class="hero-stat">
+                        <strong id="review-count">165</strong>
+                        <span>PRs reviewed. And counting.</span>
                     </p>
                     <div class="hero-actions">
                         <a class="button button-primary" href="https://discord.com/events/856567261900832808/1563210014955675728">
@@ -915,5 +969,41 @@
     </footer>
 
     <script src="https://djangowebring.com/static/webring.js"></script>
+    <script>
+        const showStatus = document.getElementById("show-status");
+        const showStatusText = document.getElementById("show-status-text");
+        const berlinTime = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/Berlin",
+            weekday: "long",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        });
+
+        function isShowLive(now = new Date()) {
+            const parts = Object.fromEntries(berlinTime.formatToParts(now).map(({ type, value }) => [type, value]));
+            const minutes = Number(parts.hour) * 60 + Number(parts.minute);
+            return parts.weekday === "Friday" && minutes >= 14 * 60 + 30 && minutes < 16 * 60;
+        }
+
+        function updateShowStatus(now = new Date()) {
+            const live = isShowLive(now);
+            const label = live ? "On air now" : "Live on the Django Discord";
+            showStatus.classList.toggle("is-live", live);
+            if (showStatusText.textContent !== label) showStatusText.textContent = label;
+        }
+
+        updateShowStatus();
+        setInterval(updateShowStatus, 30_000);
+    </script>
+    <script>
+        fetch("https://api.github.com/search/issues?q=org%3Adjango+org%3Adjango-commons+is%3Apr+reviewed-by%3Acodingjoe&per_page=1")
+            .then((response) => response.ok ? response.json() : Promise.reject(response))
+            .then((data) => {
+                if (typeof data.total_count !== "number") return;
+                document.getElementById("review-count").textContent = data.total_count.toLocaleString("en-US");
+            })
+            .catch(() => {});
+    </script>
 </body>
 </html>
