@@ -262,13 +262,13 @@
             color: var(--text);
         }
 
-        .button-sponsor {
+        .button-support {
             border-color: rgba(219, 97, 162, 0.5);
             background: rgba(219, 97, 162, 0.14);
             color: #ffd7ec;
         }
 
-        .button-sponsor:hover {
+        .button-support:hover {
             border-color: #db61a2;
             background: rgba(219, 97, 162, 0.26);
             color: #fff;
@@ -545,39 +545,39 @@
             line-height: 1.6;
         }
 
-        .section-sponsor .mono-label {
+        .section-support .mono-label {
             color: var(--muted);
         }
 
-        .sponsor-groups {
+        .support-groups {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: clamp(2rem, 5vw, 4rem);
             align-items: start;
         }
 
-        .sponsor-group {
+        .support-group {
             display: flex;
             flex-direction: column;
             gap: 1rem;
             align-items: flex-start;
         }
 
-        .sponsor-badge-link {
+        .support-badge-link {
             display: block;
             width: fit-content;
             max-width: 100%;
             line-height: 0;
         }
 
-        .sponsor-badge {
+        .support-badge {
             display: block;
             width: 280px;
             max-width: 100%;
             height: auto;
         }
 
-        .sponsor-cta {
+        .support-cta {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1rem clamp(2rem, 5vw, 4rem);
@@ -586,15 +586,15 @@
             margin-top: clamp(2rem, 5vw, 3.5rem);
         }
 
-        .sponsor-cta-copy {
+        .support-cta-copy {
             max-width: 36rem;
         }
 
-        .sponsor-cta .mono-label {
+        .support-cta .mono-label {
             color: var(--accent-bright);
         }
 
-        .sponsor-cta-copy p:last-child {
+        .support-cta-copy p:last-child {
             margin: 0.4rem 0 0;
             font-size: 0.98rem;
             line-height: 1.6;
@@ -759,8 +759,8 @@
             }
 
             .about-grid,
-            .sponsor-groups,
-            .sponsor-cta {
+            .support-groups,
+            .support-cta {
                 grid-template-columns: 1fr;
             }
         }
@@ -869,10 +869,10 @@
             </div>
         </section>
 
-        <section class="section section-sponsor" id="sponsor">
+        <section class="section section-support" id="support">
             <div class="container">
-                <div class="sponsor-groups">
-                    <div class="sponsor-group">
+                <div class="support-groups">
+                    <div class="support-group">
                         <h2 class="mono-label">Corporate sponsor</h2>
                         <a class="relay-wordmark" href="https://relays.to" aria-label="relay, opens relays.to">
                             <span class="relay-mark" aria-hidden="true">
@@ -892,19 +892,19 @@
                             </svg>
                         </a>
                     </div>
-                    <div class="sponsor-group">
+                    <div class="support-group">
                         <h2 class="mono-label">Individual sponsors</h2>
-                        <a class="sponsor-badge-link" href="https://github.com/sponsors/codingjoe">
-                            <img class="sponsor-badge" src="https://sponsor.pics/codingjoe/foss-fridays" alt="GitHub sponsors of FOSS Fridays" width="280" height="76" loading="lazy" decoding="async">
+                        <a class="support-badge-link" href="https://github.com/sponsors/codingjoe">
+                            <img class="support-badge" src="https://sponsor.pics/codingjoe/foss-fridays" alt="GitHub sponsors of FOSS Fridays" width="280" height="76" loading="lazy" decoding="async">
                         </a>
                     </div>
                 </div>
-                <div class="sponsor-cta">
-                    <div class="sponsor-cta-copy">
+                <div class="support-cta">
+                    <div class="support-cta-copy">
                         <p class="mono-label">Support the show</p>
                         <p>Sponsors give me the time and ability to do this.</p>
                     </div>
-                    <a class="button button-sponsor" href="https://github.com/sponsors/codingjoe" target="_blank" rel="noopener" aria-label="Become a sponsor on GitHub (opens in a new tab)">
+                    <a class="button button-support" href="https://github.com/sponsors/codingjoe" target="_blank" rel="noopener" aria-label="Become a sponsor on GitHub (opens in a new tab)">
                         <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                         </svg>
